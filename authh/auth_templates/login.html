@@ -1,0 +1,26 @@
+{% extends "auth_base.html" %}
+
+{% block title %}login{% endblock title %}
+
+{% block auth_header %}Login{% endblock auth_header %}
+
+{% block pages %}
+
+<form action="/auth/login-url" method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input type="text" name="username" class="form-control" placeholder="Enter your username..">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" placeholder="Enter your Password..">
+    </div>
+
+    <div style="text-align: center;">
+        <button class="btn btn-warning" type="submit">Login</button>
+    </div>
+</form>
+
+
+{% endblock pages %}
